@@ -23,14 +23,32 @@ Future<bool> loadNoiseShader() async {
   if (_cachedNoiseProgram != null) return true;
   if (_shaderLoadFailed) return false;
 
-  try {
-    _cachedNoiseProgram = await ui.FragmentProgram.fromAsset(kNoiseShaderPath);
-    return true;
-  } catch (_) {
-    _shaderLoadFailed = true;
-    return false;
+  Object? lastError;
+  for (final path in _noiseShaderPaths) {
+    try {
+      _cachedNoiseProgram = await ui.FragmentProgram.fromAsset(path);
+      return true;
+    } catch (e) {
+      lastError = e;
+    }
   }
+
+  _shaderLoadFailed = true;
+  if (kDebugMode) {
+    debugPrint('glass_kit: failed to load noise shader: $lastError');
+  }
+  return false;
 }
+
+/// Asset paths tried, in order, when loading the noise shader.
+///
+/// Apps that depend on glass_kit bundle the shader under the `packages/`
+/// prefix ([kNoiseShaderPath]). When glass_kit is the root package, such as
+/// in its own tests, the shader is bundled without that prefix.
+const List<String> _noiseShaderPaths = [
+  kNoiseShaderPath,
+  'assets/shaders/noise.frag',
+];
 
 /// A [CustomPainter] that renders noise using a fragment shader.
 ///
@@ -194,17 +212,26 @@ class _NoiseShaderWidgetState extends State<NoiseShaderWidget> {
   @override
   void initState() {
     super.initState();
-    _loadShader();
+    final program = _cachedNoiseProgram;
+    if (program != null) {
+      // Shader already loaded (e.g. via GlassContainer.warmUp), so paint the
+      // noise on the first frame without a fade-in.
+      _shader = program.fragmentShader();
+    } else {
+      _loadShader();
+    }
   }
 
   Future<void> _loadShader() async {
     final success = await loadNoiseShader();
-    if (!success) return;
+    if (!success || !mounted) return;
 
     final program = _cachedNoiseProgram;
     if (program == null) return;
 
-    safeSetState(() => _shader = program.fragmentShader());
+    // setState schedules a new frame, so the noise appears even when nothing
+    // else on screen is rebuilding.
+    setState(() => _shader = program.fragmentShader());
   }
 
   @override
@@ -232,13 +259,5 @@ class _NoiseShaderWidgetState extends State<NoiseShaderWidget> {
             )
           : widget.child,
     );
-  }
-
-  void safeSetState(VoidCallback callback) {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        setState(callback);
-      }
-    });
   }
 }

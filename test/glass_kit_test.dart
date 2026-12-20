@@ -315,19 +315,32 @@ void main() {
 
     testWidgets('frosted layer is present in frosted glass',
         (WidgetTester tester) async {
+      expect(await tester.runAsync(GlassContainer.warmUp), isTrue);
+
       Widget widget = createRectFrostedGlassContainer();
       await tester.pumpWidget(widget);
 
-      // Frosted glass should have the basic structure
-      // Note: NoiseShaderWidget loads asynchronously in tests
       expect(find.byType(GlassContainer), findsOneWidget);
+      expect(find.byKey(const ValueKey('gk_noise')), findsOneWidget);
 
       widget = createCircleFrostedGlassContainer();
       await tester.pumpWidget(widget);
 
       expect(find.byType(GlassContainer), findsOneWidget);
-      // Since no borderColor specified so border painters will be used
-      expect(find.byType(CustomPaint), findsOneWidget);
+      // One painter for the noise layer, one for the border
+      expect(find.byKey(const ValueKey('gk_noise')), findsOneWidget);
+      expect(find.byType(CustomPaint), findsNWidgets(2));
+    });
+  });
+
+  group('Noise shader:', () {
+    testWidgets('loads and paints the noise layer for frosted glass',
+        (WidgetTester tester) async {
+      expect(await tester.runAsync(GlassContainer.warmUp), isTrue);
+      await tester.pumpWidget(createRectFrostedGlassContainer());
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const ValueKey('gk_noise')), findsOneWidget);
     });
   });
 
@@ -442,8 +455,10 @@ void main() {
 
     testWidgets('RectFrostedGlassContainer matches goldenfile',
         (WidgetTester tester) async {
+      expect(await tester.runAsync(GlassContainer.warmUp), isTrue);
       Widget widget = createRectFrostedGlassContainer();
       await tester.pumpWidget(widget);
+      await tester.pumpAndSettle();
 
       await expectLater(
         find.byType(GlassContainer),
@@ -454,8 +469,10 @@ void main() {
 
     testWidgets('CircleFrostedGlassContainer matches goldenfile',
         (WidgetTester tester) async {
+      expect(await tester.runAsync(GlassContainer.warmUp), isTrue);
       Widget widget = createCircleFrostedGlassContainer();
       await tester.pumpWidget(widget);
+      await tester.pumpAndSettle();
 
       await expectLater(
         find.byType(GlassContainer),
