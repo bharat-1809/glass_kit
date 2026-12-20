@@ -48,7 +48,7 @@ You should add the following to the `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  glass_kit: ^4.0.2
+  glass_kit: ^5.0.0
 ```
 
 You should then run `flutter packages get` in your terminal so as to get the package.<br>
@@ -106,6 +106,24 @@ GlassContainer(
     );
 ```
 **__Note :__** You can also provide `borderRadius` but when the shape is `BoxShape.rectangle`.<br>
+
+# Shader warm-up
+
+Frosted glass uses a fragment shader for the noise effect. To avoid a short fade-in on first render, preload it before `runApp`:
+
+```dart
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await GlassContainer.warmUp();
+  runApp(MyApp());
+}
+```
+
+# Migrating to 5.0.0
+
+- `child` is now required. Pass `const SizedBox.shrink()` if you need an empty container.
+- `height` and `width` are still accepted by the constructors, but they are no longer exposed as fields on `GlassContainer`. Use `constraints` if you need to read or combine sizing.
+- If you run into problems with the shader-based frosted effect, `GlassContainerLegacy` keeps the old image-based implementation. It is deprecated and will be removed in a future version, so please [open an issue](https://github.com/bharat-1809/glass_kit/issues/new?template=bug_report.md) if you need it.
 
 # Bugs or Requests
 

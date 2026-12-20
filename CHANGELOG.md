@@ -1,3 +1,20 @@
+## 5.0.0
+
+**Breaking changes**
+
+- `child` is now required in `GlassContainer`, `GlassContainer.clearGlass` and `GlassContainer.frostedGlass`
+- `GlassContainer` no longer exposes `height` and `width` fields. They are still constructor arguments and are combined into `constraints`
+
+**Changes**
+
+- Rework `GlassContainer` layout so it behaves like a regular `Container` (works with `Expanded`, `Flexible`, `FittedBox`, `IntrinsicWidth`/`IntrinsicHeight` and tight/loose constraints)
+- Add `constraints` parameter to `GlassContainer`
+- Render frosted noise with a GPU fragment shader instead of the noise image
+- Add `GlassContainer.warmUp()` to preload the noise shader and avoid the fade-in on first render
+- Add deprecated `GlassContainerLegacy`, the previous Stack-based implementation, as a fallback
+- Add comprehensive samples to the example app
+- Expand widget and unit tests
+
 ## 4.0.2
 
 - Fix for inconsistent `borderRadius` handling
