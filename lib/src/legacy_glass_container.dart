@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/rendering.dart';
 import 'package:glass_kit/src/circle_clipper.dart';
 import 'border_painter.dart';
@@ -330,7 +330,8 @@ class GlassContainerLegacy extends StatelessWidget {
         return Container(
           height: height,
           width: _isCircle ? height : width,
-          decoration: BoxDecoration(shape: shape, color: Colors.transparent),
+          decoration:
+              BoxDecoration(shape: shape, color: const Color(0x00000000)),
         );
       }),
     );

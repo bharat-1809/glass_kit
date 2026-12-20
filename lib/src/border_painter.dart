@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// The [CustomPainter] to paint the borders of RRect containers
 ///

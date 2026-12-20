@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:glass_kit/glass_kit.dart';
@@ -504,8 +503,8 @@ void main() {
     );
 
     testWidgets('paints as expected', (WidgetTester tester) async {
-      await tester.pumpWidget(
-          Align(alignment: Alignment.topLeft, child: container));
+      await tester
+          .pumpWidget(Align(alignment: Alignment.topLeft, child: container));
 
       final RenderBox box = tester.renderObject(find.byType(GlassContainer));
       expect(box, isNotNull);
@@ -517,8 +516,8 @@ void main() {
     group('diagnostics', () {
       testWidgets('has reasonable default diagnostics',
           (WidgetTester tester) async {
-        await tester.pumpWidget(
-            Align(alignment: Alignment.topLeft, child: container));
+        await tester
+            .pumpWidget(Align(alignment: Alignment.topLeft, child: container));
 
         final RenderBox box = tester.renderObject(find.byType(GlassContainer));
 
@@ -526,10 +525,9 @@ void main() {
         expect(box, hasAGoodToStringDeep);
       });
 
-      testWidgets('has expected info diagnostics',
-          (WidgetTester tester) async {
-        await tester.pumpWidget(
-            Align(alignment: Alignment.topLeft, child: container));
+      testWidgets('has expected info diagnostics', (WidgetTester tester) async {
+        await tester
+            .pumpWidget(Align(alignment: Alignment.topLeft, child: container));
 
         final RenderBox box = tester.renderObject(find.byType(GlassContainer));
 
@@ -918,8 +916,7 @@ void main() {
       expect(size.height, equals(200));
     });
 
-    testWidgets('respects BoxConstraints min/max',
-        (WidgetTester tester) async {
+    testWidgets('respects BoxConstraints min/max', (WidgetTester tester) async {
       final key = GlobalKey();
       await tester.pumpWidget(
         MaterialApp(

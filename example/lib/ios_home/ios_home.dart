@@ -248,7 +248,7 @@ class Weather extends StatelessWidget {
   });
 
   final String time;
-  final IconData iconData;
+  final FaIconData iconData;
   final String temp;
 
   final textStyle = GoogleFonts.roboto(

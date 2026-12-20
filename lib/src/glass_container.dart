@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/rendering.dart';
 
 import 'border_painter.dart';
@@ -39,7 +39,7 @@ import 'noise_effect.dart';
 /// ## Troubleshooting
 ///
 /// If you encounter any issues with frosted glass shaders, you can use
-/// [LegacyGlassContainer] as a fallback (which uses an image-based noise
+/// [GlassContainerLegacy] as a fallback (which uses an image-based noise
 /// effect instead of shaders) and report the problem:
 /// https://github.com/bharat-1809/glass_kit/issues/new?template=bug_report.md
 ///
