@@ -15,6 +15,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   lints: ^6.1.0
+  material_ui: ^1.14.0
 
 flutter:
   shaders:
