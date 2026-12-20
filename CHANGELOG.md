@@ -4,6 +4,7 @@
 
 - `child` is now required in `GlassContainer`, `GlassContainer.clearGlass` and `GlassContainer.frostedGlass`
 - `GlassContainer` no longer exposes `height` and `width` fields. They are still constructor arguments and are combined into `constraints`
+- `GlassContainer` now paints across the full size its parent gives it, like `Container`. Under tight constraints (for example the cross axis of a `ListView` or a stretched `Column`) `width`/`height` are overridden by the parent. Wrap it in `Center` or `Align` to keep the old look
 
 **Changes**
 

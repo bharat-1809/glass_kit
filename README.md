@@ -123,6 +123,7 @@ void main() async {
 
 - `child` is now required. Pass `const SizedBox.shrink()` if you need an empty container.
 - `height` and `width` are still accepted by the constructors, but they are no longer exposed as fields on `GlassContainer`. Use `constraints` if you need to read or combine sizing.
+- `GlassContainer` now sizes and paints like `Container`. When the parent forces a size (for example the width of a vertical `ListView`), the glass fills it. Wrap it in `Center` or `Align` to keep a fixed-size card.
 - If you run into problems with the shader-based frosted effect, `GlassContainerLegacy` keeps the old image-based implementation. It is deprecated and will be removed in a future version, so please [open an issue](https://github.com/bharat-1809/glass_kit/issues/new?template=bug_report.md) if you need it.
 
 # Bugs or Requests
