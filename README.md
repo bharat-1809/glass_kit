@@ -55,8 +55,6 @@ Source code for the above can be found in the example directory [here](https://g
 | Build, layout and paint for 30 containers | 3.1 ms/frame | 1.6 ms/frame |
 | Image memory for 7 container sizes | 854 KB | 0 KB |
 
-Numbers are from widget tests on Flutter 3.50. Real devices will differ, but the gap comes from doing less work, so it carries over.
-
 It also lays out like a regular `Container` now, so it works with `Expanded`, `Flexible`, `FittedBox` and `constraints`. A few things changed in how you use it, see [Migrating to 5.0.0](#migrating-to-500).
 
 # Getting Started
@@ -133,7 +131,7 @@ GlassContainer(
 
 # Shader warm-up
 
-Frosted glass uses a fragment shader for the noise effect. To avoid a short fade-in on first render, preload it before `runApp`:
+Frosted glass uses a fragment shader for the noise effect. To avoid a short fade-in on first render, preload it with `GlassContainer.warmUp()`. The simplest place is before `runApp`:
 
 ```dart
 void main() async {
@@ -143,12 +141,14 @@ void main() async {
 }
 ```
 
+You don't have to block startup on it. Call it any time before the first frosted `GlassContainer` is shown, for example in a splash screen or in `initState` of the screen before it. The shader loads once and is reused by every container after that.
+
 # Migrating to 5.0.0
 
 Most apps only need to check these:
 
 - `child` is now required. Pass `const SizedBox.shrink()` if you need an empty container.
-- `height` and `width` are still accepted by the constructors, but they are no longer exposed as fields on `GlassContainer`. Use `constraints` if you need to read or combine sizing.
+- `height` and `width` are still optional constructor arguments, same as `Container`. Only the `height` and `width` getters on the widget are gone, they are merged into `constraints`.
 - `GlassContainer` now sizes and paints like `Container`. When the parent forces a size (for example the width of a vertical `ListView`), the glass fills it. Wrap it in `Center` or `Align` to keep a fixed-size card.
 - If you run into problems with the shader-based frosted effect, `GlassContainerLegacy` keeps the old image-based implementation. It is deprecated and will be removed in a future version, so please [open an issue](https://github.com/bharat-1809/glass_kit/issues/new?template=bug_report.md) if you need it.
 

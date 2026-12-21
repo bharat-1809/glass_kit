@@ -33,6 +33,9 @@ import 'noise_effect.dart';
 /// }
 /// ```
 ///
+/// It doesn't have to be in `main`. Call it any time before the first frosted
+/// container is shown, for example in a splash screen.
+///
 /// **Note:** Frosted glass effects are not supported on Flutter Web due to
 /// platform limitations with fragment shaders.
 ///
