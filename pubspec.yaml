@@ -1,6 +1,6 @@
 name: glass_kit
 description: A package containing widgets to implement glass morphism in flutter apps.
-version: 4.0.2
+version: 5.0.0
 homepage: https://github.com/bharat-1809/glass_kit
 
 environment:
@@ -14,8 +14,11 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  lints: ^6.0.0
+  lints: ^6.1.0
+  material_ui: ^1.14.0
 
 flutter:
+  shaders:
+    - assets/shaders/noise.frag
   assets:
     - assets/noise.png

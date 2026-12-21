@@ -11,8 +11,9 @@ dependencies:
     sdk: flutter
   glass_kit:
     path: ../
-  font_awesome_flutter: ^10.5.0
+  font_awesome_flutter: ^11.0.0
   google_fonts: ^6.3.2
+  material_ui: ^1.14.0
 
 flutter:
   uses-material-design: true

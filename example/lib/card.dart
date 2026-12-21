@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:glass_kit/glass_kit.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -48,7 +48,6 @@ class BankCard extends StatelessWidget {
               // stops: []
               ),
           padding: EdgeInsets.symmetric(horizontal: 25.0, vertical: 25.0),
-          elevation: 5.0,
           child: CardChild(),
         ),
       ),

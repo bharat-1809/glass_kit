@@ -1,3 +1,15 @@
+## 5.0.0
+
+- Rebuild `GlassContainer` for performance. Frosted glass now uses a GPU shader instead of a noise image, and the widget no longer uses `Stack` or `LayoutBuilder`
+- About 2x faster build, layout and paint, and no image memory for frosted glass
+- Add `GlassContainer.warmUp()` to preload the shader
+- `GlassContainer` now lays out like `Container`. Add `constraints` parameter
+- Breaking: `GlassContainer` fills the space its parent gives it, like `Container`. Wrap it in `Center` or `Align` to keep the 4.x size
+- Breaking: `child` is now required
+- Breaking: remove `height` and `width` getters. They are still optional constructor arguments
+- Add deprecated `GlassContainerLegacy` with the 4.x implementation as a fallback
+- Use `package:flutter/widgets.dart` instead of the deprecated `package:flutter/material.dart`
+
 ## 4.0.2
 
 - Fix for inconsistent `borderRadius` handling

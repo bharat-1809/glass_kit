@@ -21,8 +21,11 @@ A package containing widgets to implement glass morphism in flutter apps
 # Table of contents
 
 - [About](#about)
+- [What's new in 5.0.0](#whats-new-in-500)
 - [Getting Started](#getting-started)
 - [Usage](#usage)
+- [Shader warm-up](#shader-warm-up)
+- [Migrating to 5.0.0](#migrating-to-500)
 - [Bugs or Requests](#bugs-or-requests)
 - [Contributors](#contributors)
 - [License](#license)
@@ -42,13 +45,25 @@ Source code for the above can be found in the example directory [here](https://g
 
 <br>
 
+# What's new in 5.0.0
+
+`GlassContainer` is rebuilt for performance. Frosted glass is now drawn by a GPU shader instead of a noise image, and the widget no longer uses a `Stack` or `LayoutBuilder`.
+
+| Frosted `GlassContainer` | 4.x | 5.0.0 |
+|---|---|---|
+| Elements / render objects | 26 / 20 | 14 / 9 |
+| Build, layout and paint for 30 containers | 3.1 ms/frame | 1.6 ms/frame |
+| Image memory for 7 container sizes | 854 KB | 0 KB |
+
+It also lays out like a regular `Container` now, so it works with `Expanded`, `Flexible`, `FittedBox` and `constraints`. A few things changed in how you use it, see [Migrating to 5.0.0](#migrating-to-500).
+
 # Getting Started
 
 You should add the following to the `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  glass_kit: ^4.0.2
+  glass_kit: ^5.0.0
 ```
 
 You should then run `flutter packages get` in your terminal so as to get the package.<br>
@@ -81,31 +96,61 @@ Here's a fully customized GlassContainer with shape as circle:
 
 ```dart
 GlassContainer(
-      height: 300,
-      width: 400,
-      gradient: LinearGradient(
-        colors: [Colors.white.withOpacity(0.40), Colors.white.withOpacity(0.10)],
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-      ),
-      borderGradient: LinearGradient(
-        colors: [Colors.white.withOpacity(0.60), Colors.white.withOpacity(0.10), Colors.lightBlueAccent.withOpacity(0.05), Colors.lightBlueAccent.withOpacity(0.6)],
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        stops: [0.0, 0.39, 0.40, 1.0],
-      ),
-      blur: 15.0,
-      borderWidth: 1.5,
-      elevation: 3.0,
-      isFrostedGlass: true,
-      shadowColor: Colors.black.withOpacity(0.20),
-      alignment: Alignment.center,
-      frostedOpacity: 0.12,
-      margin: EdgeInsets.all(8.0),
-      padding: EdgeInsets.all(8.0),
-    );
+  height: 300,
+  shape: BoxShape.circle,
+  gradient: LinearGradient(
+    colors: [Colors.white.withValues(alpha: 0.40), Colors.white.withValues(alpha: 0.10)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  ),
+  borderGradient: LinearGradient(
+    colors: [
+      Colors.white.withValues(alpha: 0.60),
+      Colors.white.withValues(alpha: 0.10),
+      Colors.lightBlueAccent.withValues(alpha: 0.05),
+      Colors.lightBlueAccent.withValues(alpha: 0.6),
+    ],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    stops: [0.0, 0.39, 0.40, 1.0],
+  ),
+  blur: 15.0,
+  borderWidth: 1.5,
+  isFrostedGlass: true,
+  frostedOpacity: 0.12,
+  boxShadow: [
+    BoxShadow(color: Colors.black.withValues(alpha: 0.20), blurRadius: 12),
+  ],
+  alignment: Alignment.center,
+  margin: EdgeInsets.all(8.0),
+  padding: EdgeInsets.all(8.0),
+  child: Text('Glass'),
+);
 ```
 **__Note :__** You can also provide `borderRadius` but when the shape is `BoxShape.rectangle`.<br>
+
+# Shader warm-up
+
+Frosted glass uses a fragment shader for the noise effect. To avoid a short fade-in on first render, preload it with `GlassContainer.warmUp()`. The simplest place is before `runApp`:
+
+```dart
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await GlassContainer.warmUp();
+  runApp(MyApp());
+}
+```
+
+You don't have to block startup on it. Call it any time before the first frosted `GlassContainer` is shown, for example in a splash screen or in `initState` of the screen before it. The shader loads once and is reused by every container after that.
+
+# Migrating to 5.0.0
+
+Most apps only need to check these:
+
+- `child` is now required. Pass `const SizedBox.shrink()` if you need an empty container.
+- `height` and `width` are still optional constructor arguments, same as `Container`. Only the `height` and `width` getters on the widget are gone, they are merged into `constraints`.
+- `GlassContainer` now sizes and paints like `Container`. When the parent forces a size (for example the width of a vertical `ListView`), the glass fills it. Wrap it in `Center` or `Align` to keep a fixed-size card.
+- If you run into problems with the shader-based frosted effect, `GlassContainerLegacy` keeps the old image-based implementation. It is deprecated and will be removed in a future version, so please [open an issue](https://github.com/bharat-1809/glass_kit/issues/new?template=bug_report.md) if you need it.
 
 # Bugs or Requests
 
